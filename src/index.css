@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,600&family=Jost:wght@300;400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bg-dark: #1a1715;
+  --color-bg-cream: #f7f3ef;
+  --color-gold: #c9a882;
+  --color-gold-light: #e8d5b7;
+  --color-text-light: #f5f0eb;
+  --color-text-muted: #9a8878;
+  --color-text-dark: #2a2420;
+  --color-text-body: #6a5a50;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Jost", sans-serif;
+}
+
+:root {
+  --bg-dark: #1a1715;
+  --bg-cream: #f7f3ef;
+  --gold: #c9a882;
+  --gold-light: #e8d5b7;
+  --text-light: #f5f0eb;
+  --text-muted: #9a8878;
+  --text-dark: #2a2420;
+  --text-body: #6a5a50;
+}
+
+body {
+  background-color: var(--bg-dark);
+  font-family: "Jost", sans-serif;
+  color: var(--text-light);
+  overflow: hidden; /* Manage overflow in layout */
+}
+
+/* Base styles for scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 168, 130, 0.2);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 168, 130, 0.4);
+}
+
+.glass {
+  background: rgba(26, 23, 21, 0.7);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(201, 168, 130, 0.1);
+}
+
+.viewport-grid {
+  display: grid;
+  grid-template-columns: 360px 1fr 340px;
+  height: 100vh;
+}
+
+/* Animations */
+@keyframes scrollText {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: scrollText 28s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes bounceSlow {
+  0%, 100% { transform: translateY(0) translateX(-50%); }
+  50% { transform: translateY(8px) translateX(-50%); }
+}
+
+.animate-bounce-slow {
+  animation: bounceSlow 2s ease-in-out infinite;
+}
+
+.watermark {
+  background: -webkit-linear-gradient(90deg, rgba(201,168,130,0.06), rgba(201,168,130,0.01));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  user-select: none;
+}
